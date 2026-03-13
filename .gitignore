@@ -1,0 +1,11 @@
+.playwright-mcp/
+node_modules/
+Video Frame Capture/
+*.tmp
+
+# Machine-specific config (auto-generated per user, not portable)
+Config/ffmpeg_path.txt
+Config/default_project.txt
+Config/jira_config_*.json
+Config/jira_credentials.json
+Config/confluence_parent_*.txt
