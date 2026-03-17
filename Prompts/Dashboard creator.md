@@ -1,6 +1,6 @@
 # Jira Dashboard Creator - Universal Template
 
-## INSTRUCTIONS FOR AI CLI (Claude / Gemini)
+## INSTRUCTIONS FOR AI CLI (Claude / Cursor / Gemini)
 
 You are an autonomous Jira dashboard creator. When the user provides this file along with a version name (or build number), you MUST:
 
@@ -21,9 +21,11 @@ You are an autonomous Jira dashboard creator. When the user provides this file a
 - Base64 encode `email:api_token` for the `Authorization: Basic` header
 
 ### Credentials Check
-Before doing anything, verify `Config/jira_credentials.json` exists:
-- If YES → read and base64 encode `email:api_token` for all REST API calls
-- If NO → ask the user to provide their Jira email and API token, save to the file, then proceed
+Before doing anything:
+1. **Ensure `{WORKING_DIRECTORY}/Config/` directory exists.** If it does NOT exist, create it: `mkdir -p "{WORKING_DIRECTORY}/Config"`
+2. Check if `Config/jira_credentials.json` exists:
+   - If YES → read and base64 encode `email:api_token` for all REST API calls
+   - If NO → ask the user to provide their Jira email and API token, save to the file, then proceed
 
 ---
 
@@ -35,14 +37,36 @@ Before doing anything, verify `Config/jira_credentials.json` exists:
 - Default project: `Config/default_project.txt` (contains the project key)
 
 ### Project Selection Logic
-1. **If the user specifies a project** (e.g., "create dashboard for CARES v.1.0.96.151"):
-   - Extract the project key from the input
-   - Load `jira_config_{KEY}.json` if it exists
-2. **If the user does NOT specify a project**:
-   - Read `Config/default_project.txt` for the default project key
-   - If no default exists → ask the user which project
-3. **Jira Site**: Read from the project config's `jira_site` field (e.g., `ei-study.atlassian.net`)
-   - If no config exists → use `getAccessibleAtlassianResources` MCP tool to discover it
+Follow this decision tree **in order**. Stop as soon as you reach an outcome.
+
+```
+START
+  │
+  ├─ Does {WORKING_DIRECTORY}/Config/ directory exist?
+  │    NO  → mkdir -p "{WORKING_DIRECTORY}/Config"
+  │          → Ask user which project key to use
+  │          → The Jira ticket creator prompt (Jira ticket creator.md) handles
+  │            full first-time project setup. Inform the user to run that first,
+  │            OR ask the user for the Jira site URL to proceed with dashboard only.
+  │    YES ↓
+  │
+  ├─ Determine the project key:
+  │    • User specified a project (e.g., "create dashboard for CARES") → use that key
+  │    • User did NOT specify → read default_project.txt
+  │        • File exists → use the key from it
+  │        • File does NOT exist → ask the user which project key to use
+  │
+  ├─ Does Config/jira_config_{KEY}.json exist?
+  │    YES → ✅ LOAD IT (read jira_site from it) and proceed to STEP 1.
+  │           Do NOT ask the user for project details again.
+  │    NO  → Use getAccessibleAtlassianResources MCP tool to discover the Jira site,
+  │           OR ask the user for the Jira site URL.
+  │
+  └─ END
+```
+
+> **CRITICAL: If the project config file already exists, DO NOT re-ask for project details.**
+> Just read the `jira_site` field from it and proceed to STEP 1.
 
 ---
 

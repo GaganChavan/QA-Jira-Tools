@@ -4,7 +4,7 @@
 Create a release note page in Confluence following the exact template structure. This prompt requires **only the build version number** from the user — everything else is auto-fetched from Jira/Confluence or loaded from defaults. Only ask the user when auto-fetch fails.
 
 ## TOOL STRATEGY
-This prompt is designed to work across multiple AI CLI tools (Claude Code, Gemini CLI, etc.):
+This prompt is designed to work across multiple AI CLI tools (Claude Code, Cursor, Gemini CLI, etc.):
 - **Primary**: **Atlassian MCP server** (OAuth-based, no API token needed) for most Jira/Confluence operations
 - **Fallback**: **Jira REST API via curl** using credentials from `Config/jira_credentials.json` — used when MCP cannot handle a specific operation (e.g., raw ADF updates, version description lookup, dashboard search)
 - **For Xray Test Execution** → always use browser automation (Playwright or equivalent), as Xray has no MCP/REST API
@@ -17,6 +17,17 @@ This prompt is designed to work across multiple AI CLI tools (Claude Code, Gemin
 - Base64 encode `email:api_token` for the `Authorization: Basic` header
 - Used only when MCP tools cannot perform the required operation
 - If credentials file doesn't exist and MCP fails → ask the user
+
+---
+
+## STEP 0: ENSURE CONFIG DIRECTORY EXISTS
+
+Before reading any config files, verify the `Config/` directory exists:
+```bash
+mkdir -p "{WORKING_DIRECTORY}/Config"
+```
+> On a fresh clone of this repository, the `Config/` directory will NOT exist because all config files are gitignored.
+> If the directory was just created (i.e., it didn't exist before), all config lookups below will naturally fall through to "ask the user" paths.
 
 ---
 
@@ -46,15 +57,19 @@ The user provides a single input: the build version string. Additionally, ask th
 5. **Target URL**: Ask the user for the target deployment URL (the production/staging URL where this build will be deployed). This is used in the PSE ticket description table.
 6. **Parent Page**:
    - Check if `Config/confluence_parent_{PROJECT_KEY}.txt` exists
-   - If YES → use the saved parent page ID from that file
+   - If YES → use the saved parent page ID from that file. **Do NOT ask the user again.**
    - If NO (first time for this project) → ask user for the Confluence parent page URL or ID, extract the page ID, and save it to `Config/confluence_parent_{PROJECT_KEY}.txt` for future use
 7. **Sign-off People** (for Confluence Row 11 + PSE QA Lead):
    - Check if `Config/signoff_people_{PROJECT_KEY}.json` exists
-   - If YES → load the saved sign-off people from that file
+   - If YES → load the saved sign-off people from that file. **Do NOT ask the user again.**
    - If NO (first time for this project) → ask user: "Who are the sign-off people for release notes? (e.g., Kalpana V K, Venkata SurendraKumar Yeluri)"
      - Look up each name using MCP account lookup to get their account IDs
      - Save to `Config/signoff_people_{PROJECT_KEY}.json` in format: `[{"name": "Display Name", "accountId": "id"}, ...]`
    - The **first person** in this list is automatically used as the **QA Lead** on the PSE ticket (`customfield_10065`)
+
+> **CRITICAL: Config files are one-time setup only.** Once `confluence_parent_{PROJECT_KEY}.txt` or
+> `signoff_people_{PROJECT_KEY}.json` exists, NEVER re-ask the user for these values. Just load and use them silently.
+> Only re-ask if the user explicitly says "reconfigure" or "reset".
 
 ---
 

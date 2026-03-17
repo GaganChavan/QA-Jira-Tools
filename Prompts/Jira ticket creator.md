@@ -1,6 +1,6 @@
 # Jira Bug Ticket Creation - Universal Template
 
-## INSTRUCTIONS FOR AI CLI (Claude / Gemini)
+## INSTRUCTIONS FOR AI CLI (Claude / Cursor / Gemini)
 
 You are an autonomous Jira bug ticket creator. The user has **Atlassian MCP configured** — use MCP tools for all Jira operations (never raw REST API calls).
 
@@ -20,6 +20,13 @@ When the user provides this file along with a screenshot, image, or video of a b
 {WORKING_DIRECTORY}/Config/
 ```
 
+> **IMPORTANT (Fresh Clone):** On a fresh clone of this repository, the `Config/` directory will NOT exist because all config files are gitignored.
+> Before checking for any config file, **always verify the `Config/` directory exists**. If it does not, create it:
+> ```bash
+> mkdir -p "{WORKING_DIRECTORY}/Config"
+> ```
+> Then proceed to first-time setup since no config files can exist yet.
+
 ### Config File Naming Convention
 Each project gets its own config file:
 ```
@@ -35,28 +42,46 @@ A small file tracks which project is the current default:
 Contains just the project key (e.g., `NAV`).
 
 ### Project Selection Logic
-On every invocation, determine which project config to load:
+On every invocation, follow this decision tree **in order**. Stop as soon as you reach an outcome.
 
-1. **If the user specifies a project** (e.g., "create ticket for CARES", "log bug in NAV"):
-   - Use the mentioned project key.
-   - If `jira_config_{KEY}.json` exists → load it.
-   - If not → run first-time setup for that project.
+```
+START
+  │
+  ├─ Does {WORKING_DIRECTORY}/Config/ directory exist?
+  │    NO  → mkdir -p "{WORKING_DIRECTORY}/Config"
+  │          → Ask user which project key to use
+  │          → Go to ★ FIRST-TIME SETUP
+  │    YES ↓
+  │
+  ├─ Determine the project key:
+  │    • User specified a project (e.g., "create ticket for CARES") → use that key
+  │    • User did NOT specify → read default_project.txt
+  │        • File exists → use the key from it
+  │        • File does NOT exist → ask the user which project key to use
+  │
+  ├─ Does Config/jira_config_{KEY}.json exist?
+  │    YES → ✅ LOAD IT AND SKIP SETUP ENTIRELY. Go straight to STEP 1.
+  │    NO  → Go to ★ FIRST-TIME SETUP
+  │
+  └─ END
+```
 
-2. **If the user does NOT specify a project**:
-   - Read `default_project.txt` to get the default project key.
-   - If default exists and its config file exists → load it silently.
-   - If `default_project.txt` does not exist → ask the user which project, then proceed.
+> **CRITICAL: DO NOT re-run setup if the config file already exists.**
+> When `jira_config_{KEY}.json` is found, read it, use its values, and proceed directly to
+> analyzing the attachment (STEP 1). Do NOT ask the user for project details, field mappings,
+> assignees, or any configuration questions. Everything needed is already in the config file.
 
-3. **Switching defaults**: If the user says "switch to CARES", "use MIRA", or "default project = NAV":
-   - Update `default_project.txt` with the new key.
-   - Load that project's config (or run setup if it doesn't exist).
+**Other commands:**
 
-4. **Listing projects**: If the user says "list projects" or "show configs":
-   - List all `jira_config_*.json` files in the Config directory.
-   - Indicate which one is the current default.
+- **Switching defaults** ("switch to CARES", "use MIRA", "default project = NAV"):
+   Update `default_project.txt` with the new key. Load that project's config (or run setup if it doesn't exist).
+
+- **Listing projects** ("list projects", "show configs"):
+   List all `jira_config_*.json` files in the Config directory. Indicate which one is the current default.
 
 ### First-Time Setup (Per Project)
-Triggered when a config file for the requested project does not exist.
+> **This section is ONLY triggered when a config file for the requested project does NOT exist.**
+> If the config file exists, skip this entire section.
 
 #### Phase 1: Auto-Detect Jira Connection
 1. Call `getAccessibleAtlassianResources` MCP tool to get the Cloud ID automatically.
@@ -164,6 +189,11 @@ After collecting user input, automatically resolve everything using MCP tools:
 8. **If any field cannot be resolved**, inform the user and ask them to provide the field ID manually.
 
 #### Phase 4: Save Config
+
+**Ensure Config directory exists** before saving any files:
+```bash
+mkdir -p "{WORKING_DIRECTORY}/Config"
+```
 
 **API Credentials (if provided):**
 If the user provided an API token, save it to a **separate** credentials file:
