@@ -1,0 +1,38 @@
+﻿{
+    "fields":  {
+                   "labels":  [
+                                  "UI-Issue"
+                              ],
+                   "assignee":  {
+                                    "accountId":  "6368ac37db77c018ecd1301c"
+                                },
+                   "issuetype":  {
+                                     "name":  "Bug"
+                                 },
+                   "project":  {
+                                   "key":  "NAV"
+                               },
+                   "description":  {
+                                       "content":  [
+                                                       {
+                                                           "content":  [
+                                                                           {
+                                                                               "text":  "In Lead Information S2 Prospect Identified section, Designation appears editable/selectable though it should be disabled.",
+                                                                               "type":  "text"
+                                                                           }
+                                                                       ],
+                                                           "type":  "paragraph"
+                                                       }
+                                                   ],
+                                       "version":  1,
+                                       "type":  "doc"
+                                   },
+                   "priority":  {
+                                    "name":  "Low"
+                                },
+                   "summary":  "Designation field should be disabled in S2 Prospect Identified section",
+                   "customfield_10030":  {
+                                             "id":  "10021"
+                                         }
+               }
+}

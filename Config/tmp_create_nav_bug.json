@@ -1,0 +1,38 @@
+﻿{
+    "fields":  {
+                   "labels":  [
+                                  "UI-Issue"
+                              ],
+                   "assignee":  {
+                                    "accountId":  "6368ac37db77c018ecd1301c"
+                                },
+                   "issuetype":  {
+                                     "name":  "Bug"
+                                 },
+                   "project":  {
+                                   "key":  "NAV"
+                               },
+                   "description":  {
+                                       "content":  [
+                                                       {
+                                                           "content":  [
+                                                                           {
+                                                                               "text":  "While recording a communication in S0 phase without adding contact persons, API throws an error but UI shows no validation message.",
+                                                                               "type":  "text"
+                                                                           }
+                                                                       ],
+                                                           "type":  "paragraph"
+                                                       }
+                                                   ],
+                                       "version":  1,
+                                       "type":  "doc"
+                                   },
+                   "priority":  {
+                                    "name":  "Medium"
+                                },
+                   "summary":  "No UI validation for missing contact person in S0 phase communication recording",
+                   "customfield_10030":  {
+                                             "id":  "10021"
+                                         }
+               }
+}

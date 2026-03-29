@@ -1,0 +1,10 @@
+﻿{
+    "sharePermissions":  [
+                             {
+                                 "type":  "authenticated"
+                             }
+                         ],
+    "description":  "Issues with fixVersion or affectsVersion = CRM-v1.14.0",
+    "name":  "CRM-v1.14.0",
+    "jql":  "fixVersion = \"CRM-v1.14.0\" OR affectedVersion = \"CRM-v1.14.0\" ORDER BY created DESC"
+}

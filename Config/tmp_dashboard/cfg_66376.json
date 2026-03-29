@@ -1,0 +1,12 @@
+﻿{
+    "value":  {
+                  "id":  "25992",
+                  "name":  "CRM-v1.14.0",
+                  "type":  "filter",
+                  "isPopup":  "false",
+                  "isConfigured":  "true",
+                  "projectOrFilterId":  "",
+                  "refresh":  "15",
+                  "statType":  "assignees"
+              }
+}

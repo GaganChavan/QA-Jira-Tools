@@ -1,0 +1,103 @@
+﻿{
+    "fields":  {
+                   "customfield_10034":  {
+                                             "content":  [
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "QA Environment",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             }
+                                                         ],
+                                             "version":  1,
+                                             "type":  "doc"
+                                         },
+                   "customfield_10039":  {
+                                             "accountId":  "712020:095a47b2-2181-4ffe-af32-273793690323"
+                                         },
+                   "customfield_10060":  {
+                                             "accountId":  "712020:37f8698a-7019-489e-8cea-830ee77c3ff2"
+                                         },
+                   "customfield_10038":  {
+                                             "content":  [
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "1. Open Navigator lead details page and go to Lead Information section.",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             },
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "2. In S2 Prospect Identified block, select a Key Decision Maker.",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             },
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "3. Observe Designation field state and dropdown control.",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             }
+                                                         ],
+                                             "version":  1,
+                                             "type":  "doc"
+                                         },
+                   "customfield_10035":  {
+                                             "content":  [
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "Designation field should be disabled/read-only and should not allow manual selection.",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             }
+                                                         ],
+                                             "version":  1,
+                                             "type":  "doc"
+                                         },
+                   "customfield_10082":  {
+                                             "id":  "10094"
+                                         },
+                   "customfield_10233":  {
+                                             "id":  "10816"
+                                         },
+                   "customfield_10063":  {
+                                             "accountId":  "62e7a9c0b5b801a9afee58f6"
+                                         },
+                   "customfield_10029":  {
+                                             "content":  [
+                                                             {
+                                                                 "content":  [
+                                                                                 {
+                                                                                     "text":  "Designation field is enabled/selectable, but expected behavior is disabled/read-only.",
+                                                                                     "type":  "text"
+                                                                                 }
+                                                                             ],
+                                                                 "type":  "paragraph"
+                                                             }
+                                                         ],
+                                             "version":  1,
+                                             "type":  "doc"
+                                         },
+                   "customfield_10065":  {
+                                             "accountId":  "6268c265b31e6f00686278c0"
+                                         },
+                   "customfield_10037":  {
+                                             "accountId":  "6368ac37db77c018ecd1301c"
+                                         }
+               }
+}

@@ -1,0 +1,9 @@
+﻿{
+    "color":  "blue",
+    "title":  "Pie Chart: CRM-v1.14.0",
+    "position":  {
+                     "column":  0,
+                     "row":  1
+                 },
+    "uri":  "rest/gadgets/1.0/g/com.atlassian.jira.gadgets:pie-chart-gadget/gadgets/piechart-gadget.xml"
+}

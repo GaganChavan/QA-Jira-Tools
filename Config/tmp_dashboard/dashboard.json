@@ -1,0 +1,12 @@
+﻿{
+    "editPermissions":  [
+
+                        ],
+    "sharePermissions":  [
+                             {
+                                 "type":  "authenticated"
+                             }
+                         ],
+    "description":  "Bug tracking dashboard for CRM-v1.14.0",
+    "name":  "CRM-v1.14.0"
+}

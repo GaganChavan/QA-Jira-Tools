@@ -1,0 +1,61 @@
+﻿{
+  "fields": {
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {"type":"heading","attrs":{"level":2},"content":[{"type":"text","text":"Deploy following build to the production."}]},
+        {"type":"paragraph","content":[]},
+        {"type":"table","attrs":{"isNumberColumnEnabled":false,"layout":"center","width":1010},"content":[
+          {"type":"tableRow","content":[
+            {"type":"tableCell","attrs":{"colwidth":[90]},"content":[{"type":"paragraph","content":[{"type":"text","text":"Build"}]}]},
+            {"type":"tableCell","attrs":{"colwidth":[616]},"content":[{"type":"paragraph","content":[{"type":"inlineCard","attrs":{"url":"https://ei-study.atlassian.net/projects/NAV/versions/22179/tab/release-report-all-issues"}}]}]}
+          ]},
+          {"type":"tableRow","content":[
+            {"type":"tableCell","attrs":{"colwidth":[90]},"content":[{"type":"paragraph","content":[{"type":"text","text":"Target"}]}]},
+            {"type":"tableCell","attrs":{"colwidth":[616]},"content":[{"type":"paragraph","content":[{"type":"text","text":"https://navigator-qa.ei-poc.study","marks":[{"type":"link","attrs":{"href":"https://navigator-qa.ei-poc.study"}},{"type":"underline"}]}]}]}
+          ]},
+          {"type":"tableRow","content":[
+            {"type":"tableCell","attrs":{"colwidth":[90]},"content":[{"type":"paragraph","content":[{"type":"text","text":"PFA"}]}]},
+            {"type":"tableCell","attrs":{"colwidth":[616]},"content":[{"type":"heading","attrs":{"level":1},"content":[{"type":"text","text":"NAV_CRM-v1.14.0.zip"}]}]}
+          ]}
+        ]},
+        {"type":"orderedList","content":[
+          {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Confirm the fix version of the respective sprint"}]}]},
+          {"type":"listItem","content":[{"type":"paragraph","content":[
+            {"type":"text","text":"QA Sign-off - status:"},
+            {"type":"status","attrs":{"text":"DONE","color":"green"}}
+          ]}]},
+          {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"UAT Sign-off - N/A"}]}]},
+          {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"PSE Sign-off - N/A"}]}]},
+          {"type":"listItem","content":[
+            {"type":"paragraph","content":[{"type":"text","text":"Deployment guide:"}]},
+            {"type":"orderedList","content":[
+              {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"application specific configuration (including production environment mode configs, cron set up, etc.) - N/A"}]}]},
+              {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"production topology specific configuration - e.g., in production we may have more nodes for Elastic Search, etc - N/A"}]}]},
+              {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"pre-deployment checks - backup, connection draining, data base backup, etc - N/A"}]}]},
+              {"type":"listItem","content":[
+                {"type":"paragraph","content":[{"type":"text","text":"during deployment activities - site under maintenance, etc"}]},
+                {"type":"orderedList","content":[
+                  {"type":"listItem","content":[{"type":"paragraph","content":[
+                    {"type":"text","text":"release notes of the new version - "},
+                    {"type":"inlineCard","attrs":{"url":"https://ei-study.atlassian.net/wiki/spaces/TECHNOLOGY/pages/2025750767/NAV+CRM-v1.14.0+18+MAR+2026"}}
+                  ]}]},
+                  {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"new monitoring needs - N/A"}]}]},
+                  {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"new alert notification needs - N/A"}]}]},
+                  {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"infrastructure upgrade requests as part of this new feature - N/A"}]}]},
+                  {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"expected load of this new version - N/A"}]}]},
+                  {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Bitbucket node from where the pull has to be taken - this has to be automated eventually sequence of deploying each system, component, script (scripts must be idempotent)"}]}]}
+                ]}
+              ]},
+              {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"post-deployment checks - smoke testing in production, removal of deployment packages, managing caching, etc"}]}]},
+              {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"roll back instructions"}]}]}
+            ]}
+          ]},
+          {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Deployment Sign-off by PSE team"}]}]},
+          {"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"Sanity check sign off by"}]}]}
+        ]}
+      ]
+    }
+  }
+}

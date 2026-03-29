@@ -623,6 +623,47 @@ Check if `{WORKING_DIRECTORY}/Config/jira_credentials.json` exists:
 ### Attachment via Jira REST API
 MCP tools do not support file attachments. Use `curl` with the API token.
 
+### Attachment Robust Upload (PowerShell HttpClient Fallback)
+If `curl` fails to attach due to Windows filename parsing issues (example error: `curl: (26) Failed to open/read local data from file/application`), use this PowerShell multipart upload method instead.
+
+```powershell
+Add-Type -AssemblyName System.Net.Http
+
+$creds = Get-Content "{WORKING_DIRECTORY}/Config/jira_credentials.json" | ConvertFrom-Json
+$email = $creds.email
+$token = $creds.api_token
+$basic = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("$email`:$token"))
+
+$videoPath = "<ORIGINAL_VIDEO_FILE_PATH>"
+$filename = [IO.Path]::GetFileName($videoPath)
+$url = "https://<config.jira_site>/rest/api/3/issue/{TICKET_KEY}/attachments"
+
+$client = New-Object System.Net.Http.HttpClient
+$client.DefaultRequestHeaders.Authorization = New-Object System.Net.Http.Headers.AuthenticationHeaderValue("Basic", $basic)
+
+$request = New-Object System.Net.Http.HttpRequestMessage([System.Net.Http.HttpMethod]::Post, $url)
+$request.Headers.Add("X-Atlassian-Token", "no-check")
+
+$multipart = New-Object System.Net.Http.MultipartFormDataContent
+$fileStream = [System.IO.File]::OpenRead($videoPath)
+$fileContent = New-Object System.Net.Http.StreamContent($fileStream)
+$fileContent.Headers.ContentType = New-Object System.Net.Http.Headers.MediaTypeHeaderValue("video/mp4")
+
+$cd = New-Object System.Net.Http.Headers.ContentDispositionHeaderValue("form-data")
+$cd.Name = "file"
+$cd.FileName = $filename
+$fileContent.Headers.ContentDisposition = $cd
+
+$multipart.Add($fileContent, "file", $filename)
+$request.Content = $multipart
+
+$response = $client.SendAsync($request).GetAwaiter().GetResult()
+$statusCode = [int]$response.StatusCode
+$respText = $response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+
+$fileStream.Dispose()
+```
+
 **Single file:**
 ```bash
 curl -s -X POST \

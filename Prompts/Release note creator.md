@@ -209,10 +209,24 @@ Xray Cloud has no REST/MCP API for this — use browser automation (Playwright, 
 8. **Click** "Add Selected" button to add all tests
 
 ### 3c. Mark All Tests as PASSED
+Your goal is **PASSED: N (100%)** for the Test Execution (every test run must be executed and marked passed).
+
+**Preferred (bulk) flow (fastest):**
 1. **Click** "More" bulk selection button -> Select "All" to select all tests
-2. **Click** "(N) Selected More" button -> "Execute" -> expand the Execute dropdown
-3. **Click** "PASSED" to mark all selected tests as PASSED
+2. **Click** "(N) Selected More" button -> "Execute"
+3. If an "Execute status" / status picker appears, **choose** "PASSED" and **confirm/save**
 4. **Verify** the Overall Execution Status shows "PASSED: N (100%)"
+
+**Fallback (per-test) flow (always works, slower):**
+1. In the Tests table, iterate all rows (across pages) and for each test:
+   - Click the row's **Execute** button/link (opens Xray Testing Board for that test run)
+   - Set the execution status to **PASSED**
+   - Save/Submit
+   - Navigate back to the Test Execution issue
+2. Continue until no tests remain in TO DO.
+3. **Verify** the Overall Execution Status shows "PASSED: N (100%)"
+
+**Hard requirement:** do not stop at "PASSED: 1" or partial completion. Keep executing until 100%.
 
 ### 3d. Important Notes:
 - The Xray iframe has frame-scoped element refs (e.g., `f1e*` in Playwright)
