@@ -1,4 +1,4 @@
-# QA Toolkit
+# QA Toolkit Added
 
 A collection of AI-powered prompt templates that automate common QA workflows using **Claude Code** or **Gemini CLI**. Each prompt is a self-contained instruction file that turns your AI CLI into an autonomous agent for Jira, Confluence, and Xray operations.
 
